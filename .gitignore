@@ -1,0 +1,58 @@
+# Spring官方基础规则
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# STS / Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IDEA
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# VS Code
+.vscode/
+
+# 日志文件
+*.log
+logs/
+spring.log*
+
+# 开发配置
+application-prod.properties
+application-prod.yml
+application-prod.yaml
+secret.*
+env.properties
+
+# 系统垃圾文件
+Thumbs.db
+desktop.ini
+.DS_Store
+._*
+
+# 临时备份文件
+*.tmp
+*.bak
+*.swp
