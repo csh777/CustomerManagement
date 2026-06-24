@@ -1,0 +1,33 @@
+
+ <html>
+ <head>
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+ <title>客户信息管理</title>
+ <script type="text/javascript" th:src="@{/easyui/jquery.min.js}"></script>
+ <script type="text/javascript" th:src="@{/easyui/jquery.easyui.min.js}"></script>
+ <link th:href="@{/easyui/themes/icon.css}" rel="stylesheet" type="text/css" />
+ <script type="text/javascript" th:src="@{/easyui/locale/easyui-lang-zh_CN.js}"></script>
+ <link th:href="@{/easyui/themes/default/easyui.css}" rel="stylesheet" type="text/css" />
+ <script type="text/javascript" th:src="@{/js/general.js}"></script>
+
+ </head>
+ 	
+ <body>
+ <div id="search" style="display:inline;padding-top:10px;">
+ <input id="ss" class="easyui-searchbox" style="width:300px"> 
+ </div>
+ 
+<div id="mm" style="width:120px">  
+    <div data-options="name:'iphone',iconCls:'icon-ok'">手机号</div>  
+    <div data-options="name:'wxnum',iconCls:'icon-ok'">微信号</div>  
+</div>
+<a th:href="@{/logout}" style="display:inline;float:right;margin:0px 0px;padding-right:10px;text-decoration:none;">退出登录</a>
+<h4 th:text="${session.user}" style="display:inline;float:right;margin:0px 0px;padding-right:20px" id="login_user"></h4>
+<h4 th:text="'欢迎您,'" style="display:inline;float:right;margin:0px 0px;"></h4>
+     <table id='dg'></table>
+     <div id='tc' style="background-color: #EBEBEB"></div>
+     <table id='pc' style="width:300px" height="200px"></table>
+ <script type="text/javascript">
+ </script>
+ </body>
+ </html>

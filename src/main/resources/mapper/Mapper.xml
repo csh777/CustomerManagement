@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kq.dao.UserMapper">
+
+    <resultMap type="com.kq.entity.UserInf" id="UserMap">
+        <collection property="array" javaType="ArrayList" ofType="com.kq.entity.UserInf">
+        	<result column="id" property="id" />
+            <result column="loginname" property="loginname" />
+            <result column="password" property="password" />
+            <result column="username" property="username" />
+            <result column="sex" property="sex" />
+            <result column="role" property="role" />
+            <result column="iphone" property="iphone" />
+        </collection>
+    </resultMap>
+    
+    <resultMap type="com.kq.entity.Customer" id="CustomerMap">
+        <collection property="array" javaType="ArrayList" ofType="com.kq.entity.Customer">
+        	<result column="id" property="id" />
+            <result column="name" property="name" />
+            <result column="iphone" property="iphone" />
+            <result column="wxnum" property="wxnum" />
+            <result column="address" property="address" />
+            <result column="creator" property="creator" />
+            <result column="area" property="area" />
+            <result column="breed" property="breed" />
+            <result column="is_ask" property="is_ask" />
+            <result column="create_time" property="create_time" />
+            <result column="last_time" property="last_time" />
+        </collection>
+    </resultMap>
+
+    <insert id="insertUser" parameterType="com.kq.entity.UserInf" >
+        insert into k_users
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+<!--             <if test="id != null"> -->
+<!--                 id, -->
+<!--             </if> -->
+            <if test="loginname != null">
+                loginname,
+            </if>
+            <if test="password != null">
+                password,
+            </if>
+            <if test="username != null">
+                username,
+            </if>
+            <if test="sex != null">
+                sex,
+            </if>
+            <if test="role != null">
+                role,
+            </if>
+            <if test="iphone != null">
+                iphone,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+<!--             <if test="id != null"> -->
+<!--                 #{id,jdbcType=INTEGER}, -->
+<!--             </if> -->
+            <if test="loginname != null">
+                #{loginname,jdbcType=VARCHAR},
+            </if>
+            <if test="password != null">
+                #{password,jdbcType=VARCHAR},
+            </if>
+            <if test="username != null">
+                #{username,jdbcType=VARCHAR},
+            </if>
+            <if test="sex != null">
+                #{sex,jdbcType=VARCHAR},
+            </if>
+            <if test="role != null">
+                #{role,jdbcType=VARCHAR},
+            </if>
+            <if test="iphone != null">
+                #{iphone,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    
+    <insert id="insertCustomer" parameterType="com.kq.entity.Customer" >
+        insert into k_customer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+<!--             <if test="id != null"> -->
+<!--                 id, -->
+<!--             </if> -->
+            <if test="name != null">
+                name,
+            </if>
+            <if test="iphone != null">
+                iphone,
+            </if>
+            <if test="wxnum != null">
+                wxnum,
+            </if>
+            <if test="address != null">
+                address,
+            </if>
+            <if test="creator != null">
+                creator,
+            </if>
+            <if test="area != null">
+                area,
+            </if>
+            <if test="breed != null">
+                breed,
+            </if>
+            <if test="is_ask != null">
+                is_ask,
+            </if>
+            <if test="create_time != null">
+                create_time,
+            </if>
+            <if test="last_time != null">
+                last_time,
+            </if>
+            
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+<!--             <if test="id != null"> -->
+<!--                 #{id,jdbcType=INTEGER}, -->
+<!--             </if> -->
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="iphone != null">
+                #{iphone,jdbcType=VARCHAR},
+            </if>
+            <if test="wxnum != null">
+                #{wxnum,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="creator != null">
+                #{creator,jdbcType=VARCHAR},
+            </if>
+            <if test="area != null">
+                #{area,jdbcType=VARCHAR},
+            </if>
+            <if test="breed != null">
+                #{breed,jdbcType=VARCHAR},
+            </if>
+            <if test="is_ask != null">
+                #{is_ask,jdbcType=VARCHAR},
+            </if>
+            <if test="create_time != null">
+                #{create_time,jdbcType=VARCHAR},
+            </if>
+            <if test="last_time != null">
+                #{last_time,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <select id='selectUserById' parameterType="Integer" resultType="com.kq.entity.UserInf">
+        select * from k_users where id=#{id}
+    </select>
+    <select id='selectCustomerById' parameterType="Integer" resultType="com.kq.entity.Customer">
+        select * from k_customer where id=#{id}
+    </select>
+
+    <select id='selectUsers' parameterType="java.lang.String" resultType="com.kq.entity.UserInf">
+        select * from k_users where loginname=#{loginname}
+    </select>
+    
+    <select id='selectCustomer' parameterType="com.kq.entity.Customer" resultMap="CustomerMap">
+        select * from k_customer where iphone=#{iphone}
+    </select>
+
+    <update id="updateUserById" parameterType="com.kq.entity.UserInf" >
+        update k_users
+        set
+        loginname = #{loginname,jdbcType=VARCHAR},
+        password =#{password,jdbcType=VARCHAR},
+        username = #{username,jdbcType=VARCHAR},
+        sex = #{sex,jdbcType=VARCHAR},
+        role = #{role,jdbcType=VARCHAR},
+        iphone = #{iphone,jdbcType=VARCHAR}
+        where id=#{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateCustomerById" parameterType="com.kq.entity.Customer" >
+        update k_customer
+        set
+        name = #{name,jdbcType=VARCHAR},
+        iphone =#{iphone,jdbcType=VARCHAR},
+        wxnum = #{wxnum,jdbcType=VARCHAR},
+        address = #{address,jdbcType=VARCHAR},
+        creator = #{creator,jdbcType=VARCHAR},
+        area = #{area,jdbcType=VARCHAR},
+        breed = #{breed,jdbcType=VARCHAR},
+        is_ask = #{is_ask,jdbcType=VARCHAR},
+        create_time = #{create_time,jdbcType=VARCHAR},
+        last_time = #{last_time,jdbcType=VARCHAR}
+        where id=#{id,jdbcType=INTEGER}
+    </update>
+
+    <delete id="deleteUserById" parameterType="List">
+        delete from k_users
+        <where>
+            <if test="list!=null and list.size>0">
+                <foreach collection="list" open=" and id in(" close=")"
+                    item="id" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+    <delete id="deleteCustomerById" parameterType="List">
+        delete from k_customer
+        <where>
+            <if test="list!=null and list.size>0">
+                <foreach collection="list" open=" and id in(" close=")"
+                    item="id" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+    
+    <select id="selectAllUsers"  parameterType="com.kq.utils.MyDataResult"
+        resultType="Map">
+<!--         select * from k_users  limit #{startLine},#{pageSize} -->
+        select top (#{pageSize})* 
+			from (select row_number() 
+			over(order by id asc) as rownumber,* 
+			from k_users) temp_row
+			where rownumber>((#{currentPage}-1)*#{pageSize})
+			<if test="value != null and name == 'loginname'">
+                and loginname like '%'+#{value,jdbcType=VARCHAR}+'%'
+            </if>
+            <if test="value != null and name == 'username'">
+                and username like '%'+#{value,jdbcType=VARCHAR}+'%'
+            </if>;
+    </select>
+    <select id="selectAllCustomer"  parameterType="com.kq.utils.MyDataResult"
+        resultType="Map">
+<!--         select * from k_users  limit #{startLine},#{pageSize} -->
+        select top (#{pageSize})* 
+			from (select row_number() 
+			over(order by id asc) as rownumber,* 
+			from k_customer) temp_row
+			where rownumber>((#{currentPage}-1)*#{pageSize})
+			<if test="value != null and name == 'iphone'">
+                and iphone like '%'+#{value,jdbcType=VARCHAR}+'%'
+            </if>
+            <if test="value != null and name == 'wxnum'">
+                and wxnum like '%'+#{value,jdbcType=VARCHAR}+'%'
+            </if>;
+    </select>
+    
+    <select id="selectCustomerByCreator"  parameterType="com.kq.utils.MyDataResult"
+        resultType="Map">
+<!--         select * from k_users  limit #{startLine},#{pageSize} -->
+        select top (#{pageSize})* 
+			from (select row_number() 
+			over(order by id asc) as rownumber,* 
+			from k_customer where creator = #{login_name,jdbcType=VARCHAR}) temp_row
+			where rownumber>((#{currentPage}-1)*#{pageSize})
+			<if test="value != null and name == 'iphone'">
+                and iphone like '%'+#{value,jdbcType=VARCHAR}+'%'
+            </if>
+            <if test="value != null and name == 'wxnum'">
+                and wxnum like '%'+#{value,jdbcType=VARCHAR}+'%'
+            </if>;
+    </select>
+    <select id="generalSelect"  parameterType="java.lang.String"
+        resultType="Map">
+        select * from k_customer
+			where 1=1
+			<if test="value != null and name == 'iphone'">
+                and iphone = #{value,jdbcType=VARCHAR}
+	        </if>
+	        <if test="value != null and name == 'wxnum'">
+	                and wxnum = #{value,jdbcType=VARCHAR}
+	         </if>
+	         <if test="value == null">
+	                and 1=0
+	        </if>;
+    </select>
+
+    <select id="findUser" parameterType="com.kq.entity.UserInf"
+        resultType="com.kq.entity.UserInf">
+        select * from k_users where id=#{id}
+    </select>
+    <select id="findCustomer" parameterType="com.kq.entity.Customer"
+        resultType="com.kq.entity.Customer">
+        select * from k_customer where id=#{id}
+    </select>
+    
+    <select id="findUserCount" parameterType="com.kq.utils.MyDataResult" resultType="Integer">
+        select count(*) from k_users where 1=1
+        <if test="value != null and name == 'loginname'">
+                and loginname like '%'+#{value,jdbcType=VARCHAR}+'%'
+        </if>
+        <if test="value != null and name == 'username'">
+                and username like '%'+#{value,jdbcType=VARCHAR}+'%'
+         </if>;
+    </select>
+    <select id="findCustomerCount" parameterType="com.kq.utils.MyDataResult" resultType="Integer">
+        select count(*) from k_customer where 1=1
+        <if test="value != null and name == 'iphone'">
+                and iphone like '%'+#{value,jdbcType=VARCHAR}+'%'
+        </if>
+        <if test="value != null and name == 'wxnum'">
+                and wxnum like '%'+#{value,jdbcType=VARCHAR}+'%'
+         </if>;
+    </select>
+    <select id="findCustomerCountByCreator" parameterType="com.kq.utils.MyDataResult" resultType="Integer">
+        select count(*) from k_customer where creator=#{login_name,jdbcType=VARCHAR}
+        <if test="value != null and name == 'iphone'">
+                and iphone like '%'+#{value,jdbcType=VARCHAR}+'%'
+        </if>
+        <if test="value != null and name == 'wxnum'">
+                and wxnum like '%'+#{value,jdbcType=VARCHAR}+'%'
+         </if>;
+    </select>
+    <select id="generalSelectCount" parameterType="com.kq.utils.MyDataResult" resultType="Integer">
+        select count(*) from k_customer where 1=1
+        <if test="value != null and name == 'iphone'">
+                and iphone = #{value,jdbcType=VARCHAR}
+        </if>
+        <if test="value != null and name == 'wxnum'">
+                and wxnum = #{value,jdbcType=VARCHAR}
+         </if>;
+    </select>
+    <select id="findGeneralSelect" parameterType="com.kq.utils.MyDataResult" resultType="Integer">
+        select count(*) from k_customer where 1=1
+        <if test="value != null and name == 'iphone'">
+                and iphone = #{value,jdbcType=VARCHAR}
+        </if>
+        <if test="value != null and name == 'wxnum'">
+                and wxnum = #{value,jdbcType=VARCHAR}
+         </if>
+         <if test="value == null">
+                and 1=0
+        </if>;
+    </select>
+
+</mapper>

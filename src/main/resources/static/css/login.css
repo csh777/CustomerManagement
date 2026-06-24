@@ -1,0 +1,28 @@
+ul li{
+    list-style: none;
+    margin-top: 40px;
+        }
+body{
+	background-color: #2b4b6b;
+}
+#content{
+	width:450px;
+	height: 300px;
+	border: 1px solid #fff;
+	position: absolute;
+	top: 50%;
+	left:50%;
+	transform:translate(-50%,-50%);
+	border-radius: 10px;
+	background-color: #ffffff;
+	text-align: center;
+}
+#username,#password{
+/* 	display: inline; */
+	width: 300px;
+	height: 40px;
+}
+#submit{
+	width:100px;
+	height: 30px;
+}
